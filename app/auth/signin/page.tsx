@@ -52,15 +52,16 @@ export default function SignInPage() {
     }
   }
 
-  const handleGoogleSignIn = async () => {
-    try {
-      setIsLoading(true)
-      await signIn('google', { callbackUrl: '/dashboard' })
-    } catch (error) {
-      toast.error('Error al iniciar sesión con Google')
-      setIsLoading(false)
-    }
-  }
+  // Google OAuth temporarily disabled
+  // const handleGoogleSignIn = async () => {
+  //   try {
+  //     setIsLoading(true)
+  //     await signIn('google', { callbackUrl: '/dashboard' })
+  //   } catch (error) {
+  //     toast.error('Error al iniciar sesión con Google')
+  //     setIsLoading(false)
+  //   }
+  // }
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
@@ -165,6 +166,7 @@ export default function SignInPage() {
                 </div>
               </div>
 
+              {/* Google OAuth temporarily disabled 
               <div className="mt-6">
                 <Button
                   type="button"
@@ -194,6 +196,7 @@ export default function SignInPage() {
                   Continuar con Google
                 </Button>
               </div>
+              */}
             </div>
           </CardContent>
         </Card>

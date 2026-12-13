@@ -1,0 +1,384 @@
+/* Scientific Design System - Advanced UI Components */
+
+/* Quantum Grid System */
+:root {
+  --quantum-grid: 8px;
+  --golden-ratio: 1.618;
+  --fibonacci-spacing: 8px 13px 21px 34px 55px;
+  
+  /* Scientific Color Theory */
+  --primary-light-frequency: #4A90E2; /* 460-470nm */
+  --secondary-blue-frequency: #007AFF; /* 450-460nm */
+  --gamma-purple: #8E44AD; /* 420-440nm */
+  --infrared-red: #E74C3C; /* 700nm+ */
+  --uv-violet: #9B59B6; /* 380-420nm */
+  
+  /* Neuromorphic Shadows */
+  --neuro-shadow-light: 0 4px 20px rgba(74, 144, 226, 0.1);
+  --neuro-shadow-medium: 0 8px 40px rgba(74, 144, 226, 0.15);
+  --neuro-shadow-heavy: 0 16px 80px rgba(74, 144, 226, 0.2);
+  
+  /* Neural Network Gradients */
+  --synaptic-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --dendrite-gradient: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+  --axon-gradient: linear-gradient(225deg, #4facfe 0%, #00f2fe 100%);
+  
+  /* Molecular Structure Spacing */
+  --molecular-gap: 1.414rem; /* √2 for molecular harmony */
+  --atomic-radius: 0.618rem; /* Golden ratio */
+  --electron-orbit: 2.618rem; /* Golden ratio squared */
+}
+
+/* Quantum Container System */
+.quantum-container {
+  max-width: calc(1440px * var(--golden-ratio));
+  margin: 0 auto;
+  padding: 0 var(--molecular-gap);
+}
+
+/* Scientific Grid Layout */
+.scientific-grid {
+  display: grid;
+  gap: var(--molecular-gap);
+  grid-template-columns: repeat(auto-fit, minmax(calc(300px * var(--golden-ratio)), 1fr));
+}
+
+.molecular-grid {
+  display: grid;
+  gap: var(--atomic-radius);
+  grid-template-columns: repeat(12, 1fr);
+}
+
+/* Neuromorphic Cards */
+.neuro-card {
+  background: linear-gradient(145deg, #ffffff, #f0f0f0);
+  border-radius: calc(var(--atomic-radius) * 2);
+  box-shadow: 
+    var(--neuro-shadow-light),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(20px);
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.neuro-card:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: var(--neuro-shadow-heavy);
+}
+
+.neuro-card-dark {
+  background: linear-gradient(145deg, #1a1a1a, #2d2d2d);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Quantum Buttons */
+.quantum-btn {
+  position: relative;
+  padding: calc(var(--atomic-radius) * 0.75) calc(var(--atomic-radius) * 1.5);
+  border: none;
+  border-radius: var(--atomic-radius);
+  background: var(--synaptic-gradient);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.quantum-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.quantum-btn:hover::before {
+  left: 100%;
+}
+
+.quantum-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 25px rgba(74, 144, 226, 0.3);
+}
+
+/* Scientific Typography */
+.scientific-title {
+  font-family: 'Inter', 'SF Pro Display', system-ui, sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  background: var(--synaptic-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.molecular-text {
+  font-family: 'SF Mono', 'Monaco', 'Cascadia Code', monospace;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: #64748B;
+}
+
+.neural-subtitle {
+  font-size: calc(1rem * var(--golden-ratio));
+  line-height: var(--golden-ratio);
+  font-weight: 400;
+  color: #475569;
+}
+
+/* DNA Helix Progress Bar */
+.dna-progress {
+  position: relative;
+  height: 8px;
+  background: linear-gradient(90deg, #e2e8f0, #cbd5e1, #e2e8f0);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.dna-progress::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: var(--synaptic-gradient);
+  border-radius: 4px;
+  transition: width 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.dna-progress[data-progress="0"]::before { width: 0%; }
+.dna-progress[data-progress="25"]::before { width: 25%; }
+.dna-progress[data-progress="50"]::before { width: 50%; }
+.dna-progress[data-progress="75"]::before { width: 75%; }
+.dna-progress[data-progress="100"]::before { width: 100%; }
+
+/* Quantum Animations */
+@keyframes quantum-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(74, 144, 226, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(74, 144, 226, 0);
+  }
+}
+
+@keyframes neural-glow {
+  0%, 100% {
+    filter: brightness(1) saturate(1);
+  }
+  50% {
+    filter: brightness(1.1) saturate(1.2);
+  }
+}
+
+@keyframes molecular-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.quantum-pulse {
+  animation: quantum-pulse 2s infinite;
+}
+
+.neural-glow {
+  animation: neural-glow 3s ease-in-out infinite;
+}
+
+.molecular-spin {
+  animation: molecular-spin 10s linear infinite;
+}
+
+/* Synaptic Input Fields */
+.synaptic-input {
+  position: relative;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid transparent;
+  border-radius: var(--atomic-radius);
+  padding: calc(var(--atomic-radius) * 0.75) var(--atomic-radius);
+  font-size: 16px;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  backdrop-filter: blur(10px);
+}
+
+.synaptic-input:focus {
+  outline: none;
+  border-color: var(--primary-light-frequency);
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+  background: rgba(255, 255, 255, 1);
+}
+
+.synaptic-input::placeholder {
+  color: #94a3b8;
+  font-style: italic;
+}
+
+/* Neural Network Visualization */
+.neural-network {
+  position: relative;
+  background: radial-gradient(circle at 30% 50%, rgba(74, 144, 226, 0.1), transparent 50%),
+              radial-gradient(circle at 70% 80%, rgba(139, 69, 173, 0.1), transparent 50%);
+}
+
+.neural-node {
+  width: 12px;
+  height: 12px;
+  background: var(--synaptic-gradient);
+  border-radius: 50%;
+  position: absolute;
+  animation: quantum-pulse 2s infinite;
+}
+
+.neural-connection {
+  position: absolute;
+  height: 1px;
+  background: linear-gradient(90deg, 
+    rgba(74, 144, 226, 0.5) 0%, 
+    rgba(74, 144, 226, 0.8) 50%, 
+    rgba(74, 144, 226, 0.5) 100%);
+  transform-origin: left center;
+}
+
+/* Scientific Data Visualization */
+.quantum-chart {
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  border-radius: calc(var(--atomic-radius) * 1.5);
+  padding: var(--molecular-gap);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.data-point {
+  width: 8px;
+  height: 8px;
+  background: var(--primary-light-frequency);
+  border-radius: 50%;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.data-point:hover {
+  transform: scale(1.5);
+  box-shadow: 0 0 10px rgba(74, 144, 226, 0.5);
+}
+
+/* Molecular Badge System */
+.molecular-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: calc(var(--atomic-radius) * 0.25) calc(var(--atomic-radius) * 0.5);
+  background: rgba(74, 144, 226, 0.1);
+  border: 1px solid rgba(74, 144, 226, 0.2);
+  border-radius: calc(var(--atomic-radius) * 0.75);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--primary-light-frequency);
+}
+
+.molecular-badge-success {
+  background: rgba(34, 197, 94, 0.1);
+  border-color: rgba(34, 197, 94, 0.2);
+  color: #059669;
+}
+
+.molecular-badge-warning {
+  background: rgba(245, 158, 11, 0.1);
+  border-color: rgba(245, 158, 11, 0.2);
+  color: #d97706;
+}
+
+.molecular-badge-danger {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.2);
+  color: #dc2626;
+}
+
+/* Responsive Quantum Design */
+@media (max-width: 768px) {
+  :root {
+    --molecular-gap: 1rem;
+    --atomic-radius: 0.5rem;
+  }
+  
+  .quantum-container {
+    padding: 0 1rem;
+  }
+  
+  .scientific-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Dark Mode Scientific Theme */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary-light-frequency: #60a5fa;
+    --secondary-blue-frequency: #3b82f6;
+  }
+  
+  .neuro-card {
+    background: linear-gradient(145deg, #1e293b, #334155);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+  
+  .scientific-title {
+    background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .synaptic-input {
+    background: rgba(15, 23, 42, 0.9);
+    color: #e2e8f0;
+    border-color: rgba(71, 85, 105, 0.5);
+  }
+  
+  .quantum-chart {
+    background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+    border-color: rgba(71, 85, 105, 0.3);
+  }
+}
+
+/* Accessibility Enhancements */
+@media (prefers-reduced-motion: reduce) {
+  .quantum-pulse,
+  .neural-glow,
+  .molecular-spin {
+    animation: none;
+  }
+  
+  .quantum-btn,
+  .neuro-card,
+  .synaptic-input {
+    transition: none;
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  .neuro-card {
+    border-width: 2px;
+    border-color: #000;
+  }
+  
+  .quantum-btn {
+    border: 2px solid #000;
+  }
+  
+  .molecular-badge {
+    border-width: 2px;
+  }
+}
+
+
+

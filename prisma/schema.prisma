@@ -67,6 +67,13 @@ model User {
   lifeWheelAssessment LifeWheelAssessment?
   valuesAssessment    ValuesAssessment?
   journalingAssessment JournalingAssessment?
+  
+  // Scientific Assessment relations
+  neurobiologicalAssessment NeurobiologicalAssessment?
+  emotionalAssessment       EmotionalAssessment?
+  cognitiveAssessment       CognitiveAssessment?
+  socialAssessment          SocialAssessment?
+  scientificProfile         ScientificProfile?
 }
 
 model Habit {
@@ -272,6 +279,76 @@ model JournalingAssessment {
   entries     Json     // { challenge_analysis: "text", values_alignment: "text", ... }
   completedAt DateTime @default(now())
   
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// Scientific Assessment Models
+model NeurobiologicalAssessment {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  responses   Json     // All neurobiological assessment responses
+  scores      Json     // Calculated neurobiological scores
+  completedAt DateTime @default(now())
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model EmotionalAssessment {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  responses   Json     // Emotional regulation responses
+  scores      Json     // Emotional regulation scores
+  completedAt DateTime @default(now())
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model CognitiveAssessment {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  responses   Json     // Cognitive-behavioral responses
+  scores      Json     // Cognitive bias scores
+  completedAt DateTime @default(now())
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model SocialAssessment {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  responses   Json     // Social systems responses
+  scores      Json     // Social influence scores
+  completedAt DateTime @default(now())
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model ScientificProfile {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  overallScores      Json     // Integrated scores across all dimensions
+  recommendations    Json     // Scientific recommendations
+  interventionPlan   Json     // Personalized intervention methodology
+  neuroplasticityIndex Float  // 0-100 indicating change potential
+  riskFactors        Json     // Identified risk factors
+  strengths          Json     // Identified strengths and leverages
+  
+  completedAt DateTime @default(now())
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 }

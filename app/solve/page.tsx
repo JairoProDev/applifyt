@@ -19,7 +19,8 @@ import {
   Calendar,
   Award,
   Shield,
-  Heart
+  Heart,
+  Microscope
 } from 'lucide-react'
 
 export default function SolvePage() {
@@ -121,10 +122,109 @@ export default function SolvePage() {
   ]
 
   const renderProblemInput = () => (
-    <div className="max-w-2xl mx-auto space-y-8">
-      <div className="text-center space-y-4">
-        <h2 className="text-3xl font-bold text-gray-900">¿Cuál es tu problema?</h2>
-        <p className="text-gray-600">Selecciona la categoría que mejor describa tu situación</p>
+    <div className="max-w-4xl mx-auto space-y-8">
+      <div className="text-center space-y-6">
+        <div className="inline-flex items-center space-x-3 bg-gradient-to-r from-blue-50 to-purple-50 px-6 py-3 rounded-full">
+          <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
+            <Brain className="h-4 w-4 text-white" />
+          </div>
+          <span className="text-sm font-medium text-gray-700">Inicio del Diagnóstico Científico</span>
+        </div>
+        
+        <h2 className="text-4xl font-bold text-gray-900">
+          Bienvenido al Assessment Multidimensional
+        </h2>
+        <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+          Antes de crear tu plan personalizado, necesitamos realizar un diagnóstico científico completo. 
+          Este assessment está basado en neurociencia, psicología del comportamiento y evidencia empírica.
+        </p>
+      </div>
+
+      <div className="bg-gradient-to-r from-gray-900 to-slate-800 rounded-2xl p-8 text-white">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <div className="text-center">
+            <div className="w-16 h-16 bg-blue-500 rounded-xl flex items-center justify-center mx-auto mb-4">
+              <Microscope className="h-8 w-8 text-white" />
+            </div>
+            <h3 className="text-lg font-semibold mb-2">Basado en Evidencia</h3>
+            <p className="text-blue-200 text-sm">Metodología respaldada por 200+ estudios científicos</p>
+          </div>
+          
+          <div className="text-center">
+            <div className="w-16 h-16 bg-purple-500 rounded-xl flex items-center justify-center mx-auto mb-4">
+              <Target className="h-8 w-8 text-white" />
+            </div>
+            <h3 className="text-lg font-semibold mb-2">Multidimensional</h3>
+            <p className="text-purple-200 text-sm">8 dimensiones neurobiológicas y psicológicas</p>
+          </div>
+          
+          <div className="text-center">
+            <div className="w-16 h-16 bg-green-500 rounded-xl flex items-center justify-center mx-auto mb-4">
+              <Zap className="h-8 w-8 text-white" />
+            </div>
+            <h3 className="text-lg font-semibold mb-2">Personalizado</h3>
+            <p className="text-green-200 text-sm">Plan único basado en tu perfil neurobiológico</p>
+          </div>
+        </div>
+
+        <div className="bg-black/20 rounded-xl p-6 mb-6">
+          <h4 className="text-lg font-semibold mb-4 flex items-center">
+            <Clock className="h-5 w-5 mr-2 text-blue-400" />
+            Proceso del Assessment (15-20 minutos)
+          </h4>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <div className="space-y-2">
+              <div className="flex items-center text-blue-300">
+                <CheckCircle className="h-4 w-4 mr-2" />
+                <span>Análisis neurobiológico de adicciones</span>
+              </div>
+              <div className="flex items-center text-blue-300">
+                <CheckCircle className="h-4 w-4 mr-2" />
+                <span>Evaluación de regulación emocional</span>
+              </div>
+              <div className="flex items-center text-blue-300">
+                <CheckCircle className="h-4 w-4 mr-2" />
+                <span>Mapping de sesgos cognitivos</span>
+              </div>
+              <div className="flex items-center text-blue-300">
+                <CheckCircle className="h-4 w-4 mr-2" />
+                <span>Análisis de sistemas sociales</span>
+              </div>
+            </div>
+            <div className="space-y-2">
+              <div className="flex items-center text-purple-300">
+                <CheckCircle className="h-4 w-4 mr-2" />
+                <span>Assessment financiero-temporal</span>
+              </div>
+              <div className="flex items-center text-purple-300">
+                <CheckCircle className="h-4 w-4 mr-2" />
+                <span>Evaluación de propósito y valores</span>
+              </div>
+              <div className="flex items-center text-purple-300">
+                <CheckCircle className="h-4 w-4 mr-2" />
+                <span>Análisis de capacidades físicas</span>
+              </div>
+              <div className="flex items-center text-purple-300">
+                <CheckCircle className="h-4 w-4 mr-2" />
+                <span>Síntesis e integración científica</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="text-center">
+          <Button 
+            size="lg"
+            onClick={() => router.push('/assessment')}
+            className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white px-12 py-4 text-lg"
+          >
+            <Sparkles className="h-5 w-5 mr-2" />
+            Iniciar Assessment Científico
+          </Button>
+          <p className="text-gray-300 text-sm mt-4">
+            Este diagnóstico reemplaza métodos genéricos con un análisis profundo personalizado
+          </p>
+        </div>
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-3 gap-4">

@@ -6,8 +6,8 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
 
-export function formatDate(date: Date): string {
-  return format(date, 'MMM dd, yyyy')
+export function formatDate(date: Date, formatStr: string = 'MMM dd, yyyy'): string {
+  return format(date, formatStr)
 }
 
 export function formatTime(date: Date): string {

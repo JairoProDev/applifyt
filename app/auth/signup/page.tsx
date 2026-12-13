@@ -106,15 +106,16 @@ export default function SignUpPage() {
     }
   }
 
-  const handleGoogleSignUp = async () => {
-    try {
-      setIsLoading(true)
-      await signIn('google', { callbackUrl: '/dashboard' })
-    } catch (error) {
-      toast.error('Error al registrarse con Google')
-      setIsLoading(false)
-    }
-  }
+  // Google OAuth temporarily disabled
+  // const handleGoogleSignUp = async () => {
+  //   try {
+  //     setIsLoading(true)
+  //     await signIn('google', { callbackUrl: '/dashboard' })
+  //   } catch (error) {
+  //     toast.error('Error al registrarse con Google')
+  //     setIsLoading(false)
+  //   }
+  // }
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
